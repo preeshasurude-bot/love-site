@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>For My Love 💖</title>
+
+  <style>
+    :root{
+      --pink:#ff2f92;
+      --btn1:#ff5fa2;
+      --btn2:#ff337f;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background:linear-gradient(120deg,#ffd6e8,#ffe6f7,#e6f0ff,#fff0d9,#e9ffe8);
+      background-size:600% 600%;
+      animation:gradient 15s ease infinite;
+      text-rendering:optimizeLegibility;
+      overflow:hidden;
+      cursor:default; /* visible cursor */
+    }
+
+    @keyframes gradient{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .container{
+      max-width:920px;
+      margin:28px auto;
+      padding:20px;
+      text-align:center;
+      position:relative;
+      z-index:1;
+    }
+
+    h1{
+      color:var(--pink);
+      font-size:42px;
+      margin:10px 0 6px;
+      display:inline-block;
+      padding:6px 14px;
+      border-radius:12px;
+      animation:sparkle 2.5s infinite;
+      text-shadow:0 0 8px rgba(255,193,220,0.6);
+      background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes sparkle{
+      0%{text-shadow:0 0 5px #ff69b4;}
+      50%{text-shadow:0 0 18px #ffe0f0;}
+      100%{text-shadow:0 0 5px #ff69b4;}
+    }
+
+    .subtitle{
+      color:#444;
+      font-size:18px;
+      margin:6px 0 18px;
+    }
+
+    /* Couple SVG container - responsive */
+    .couple-wrap{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:10px auto 18px;
+      width:100%;
+    }
+
+    .couple-svg{
+      width:320px;
+      max-width:70%;
+      height:auto;
+      display:block;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.12));
+      border-radius:20px;
+      background: rgba(255,255,255,0.02);
+      padding:6px;
+    }
+
+    button{
+      padding:12px 22px;
+      background:linear-gradient(135deg,var(--btn1),var(--btn2));
+      border:none;
+      border-radius:20px;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease;
+      box-shadow:0 8px 18px rgba(0,0,0,0.12);
+      margin-top:8px;
+    }
+
+    button:hover{
+      transform:translateY(-4px) scale(1.02);
+      box-shadow:0 14px 30px rgba(0,0,0,0.15);
+    }
+
+  #letterBox{
+  display:none;
+  background:rgba(255,255,255,0.95);
+  margin:20px auto;
+  width:96%;              /* ✅ increased width */
+  max-width:850px;       /* ✅ wider on laptops */
+  padding:22px 24px;
+  border-radius:18px;
+  box-shadow:0 12px 26px rgba(0,0,0,0.15);
+
+  max-height:60vh;
+  overflow-y:auto;       /* ✅ vertical scroll only */
+
+  white-space:pre-wrap; /* ✅ keeps spaces + newlines intact */
+  word-wrap:break-word; /* ✅ never forces side scroll */
+  line-height:1.60;
+  font-size:17.5px;
+  text-align:left;
+}
+
+
+    }
+
+    /* floating & falling hearts */
+    .heart{
+      position:absolute;
+      font-size:18px;
+      color:#ff3b87;
+      pointer-events:none;
+      animation:fall linear infinite;
+      opacity:0.95;
+    }
+
+    @keyframes fall{
+      0%{transform:translateY(-10vh) scale(0.9);opacity:1;}
+      100%{transform:translateY(110vh) scale(1.15);opacity:0;}
+    }
+
+    /* cursor hearts */
+    .cursor-heart{
+      position:fixed;
+      font-size:16px;
+      pointer-events:none;
+      animation:fadeOut 900ms forwards;
+      transform-origin:center;
+    }
+
+    @keyframes fadeOut{
+      to{opacity:0; transform: scale(2) translateY(-6px);}
+    }
+
+    /* secret overlay */
+    #secret{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:linear-gradient(180deg, rgba(255,192,220,0.93), rgba(255,240,245,0.85));
+      z-index:9999;
+      align-items:center;
+      justify-content:center;
+    }
+
+    #secretBox{
+      background:white;
+      padding:22px;
+      border-radius:16px;
+      box-shadow:0 24px 48px rgba(0,0,0,0.18);
+      max-width:420px;
+      text-align:center;
+      color:var(--pink);
+      font-size:18px;
+      line-height:1.45;
+    }
+
+    /* small screens */
+    @media(max-width:420px){
+      h1{font-size:30px;}
+      .couple-svg{width:260px; max-width:86%;}
+      button{padding:10px 16px; font-size:15px;}
+      #letterBox{font-size:16px; padding:14px;}
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>YOUR TINY PRE BDAY GIFT💕</h1>
+    <div class="subtitle">This tiny corner of the internet is only for you...</div>
+
+    <!-- Inline SVG couple (self-contained, will never 404) -->
+    <div class="couple-wrap">
+      <svg class="couple-svg" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- background subtle shape -->
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff0f6"/>
+            <stop offset="1" stop-color="#fff8ea"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="480" height="360" rx="18" fill="url(#g1)"/>
+
+        <!-- girl (left) -->
+        <g transform="translate(100,80)">
+          <circle cx="40" cy="36" r="28" fill="#ffd6e8"/> <!-- face -->
+          <ellipse cx="40" cy="76" rx="36" ry="28" fill="#ffecf2"/> <!-- body -->
+          <!-- hair -->
+          <path d="M14 26 C12 8,64 6,66 26 C68 46,60 56,48 56 C36 56,18 48,14 26z" fill="#6b3f2b" opacity="0.95"/>
+          <!-- eyes -->
+          <circle cx="30" cy="34" r="3" fill="#2b2b2b"/>
+          <circle cx="50" cy="34" r="3" fill="#2b2b2b"/>
+          <!-- blush -->
+          <ellipse cx="28" cy="42" rx="5" ry="3" fill="#ffb6d1" opacity="0.9"/>
+          <ellipse cx="52" cy="42" rx="5" ry="3" fill="#ffb6d1" opacity="0.9"/>
+          <!-- smile -->
+          <path d="M30 46 Q40 54 50 46" stroke="#b74d7e" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- dress -->
+          <path d="M4 84 Q40 38 76 84 L76 92 Q40 106 4 92 Z" fill="#ffd0e8"/>
+        </g>
+
+        <!-- boy (right) -->
+        <g transform="translate(260,86)">
+          <circle cx="40" cy="36" r="28" fill="#ffeccf"/> <!-- face -->
+          <ellipse cx="40" cy="76" rx="36" ry="28" fill="#e6f4ff"/> <!-- body -->
+          <!-- hair -->
+          <path d="M18 22 C26 6,66 8,72 22 C72 34,66 44,52 44 C38 44,20 34,18 22z" fill="#2f2f2f"/>
+          <!-- eyes -->
+          <circle cx="32" cy="34" r="3" fill="#2b2b2b"/>
+          <circle cx="48" cy="34" r="3" fill="#2b2b2b"/>
+          <!-- smile -->
+          <path d="M30 46 Q40 52 50 46" stroke="#6b6b6b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- shirt -->
+          <path d="M4 84 Q40 38 76 84 L76 92 Q40 106 4 92 Z" fill="#cfe9ff"/>
+        </g>
+
+        <!-- small hearts between them -->
+        <g transform="translate(200,120)">
+          <path d="M6 10 C6 -2 22 -2 22 10 C22 18 6 26 6 36 C6 26 -10 18 -10 10 C-10 -2 6 -2 6 10z" fill="#ff7ab6" transform="scale(0.9) translate(14,-6)"/>
+          <path d="M46 4 C46 -6 66 -6 66 4 C66 12 46 20 46 28 C46 20 26 12 26 4 C26 -6 46 -6 46 4z" fill="#ffb6d1" transform="scale(0.7) translate(-8,6)"/>
+        </g>
+      </svg>
+    </div>
+
+    <button onclick="showLetter()">Open My Love Letter 💌</button>
+  </div>
+
+  <!-- letter box (typing will fill this) -->
+  <div id="letterBox" role="region" aria-live="polite"></div>
+
+  <!-- secret overlay -->
+  <div id="secret" style="display:none;align-items:center;justify-content:center;">
+    <div id="secretBox">
+      💗 Surprise! 💗<br><br>
+      Double-click magic activated 😚<br>
+      You are my forever & always.<br><br>
+      — Your Pari ✨
+    </div>
+  </div>
+
+  <!-- audio -->
+  <audio autoplay loop>
+    <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Kevin_MacLeod/Contemporary_Romance/Kevin_MacLeod_-_Carefree.mp3">
+    <!-- fallback: if browser blocks autoplay, user can press play -->
+  </audio>
+
+  <script>
+    /* ---------- your letter (unchanged) ---------- */
+    const loveText = `To the BEST boyfriend,❤️
+
+My life was black and white before you and you, my baby are my screaming color. I wasn't myself before you, you brought me back to life.You are my universe baby-probably that’s why i am this possessive.I still cant believe maine itta hot banda pull karliya, aur ye bande ko mai apna boyfriend bulati hu.You are not just my boyfriend, you are my husband baby. In my mind we are basically married in the hinterland.I love you soooooooooooooooooooooo much mera jaanu. 
+I get butterflies while talking to you(ig i m not beyond that stage and i will NEVER be…cuz aap ho hi itte attractive).When we live together na I will hug you and sleep(somedays not just sleep) every night.I want to kiss you so bad.I will kiss your scars and turn them to stars.I want to be around you and with you through 
+thick and thin.Know that in any situation I will always stand by you.We will survive everything, okay?
+I dont just love you because you love me, i love you because i m in love with who you are, your personality, how you talk to people, how you handle problems(me) andar se you are my inspiration.
+You are my oxygen darling, my sweetest baby kuchupuchu. I want more bicep pics because they turn me on.
+You were my best birthday gift and I can't beat that but I will try to make your birthday as special as I can.
+Forever yours,  
+— Your pari 💗
+`;
+
+    /* typing variables */
+    let idx = 0;
+    const speed = 10; // ms per character
+
+    function showLetter(){
+      const box = document.getElementById('letterBox');
+      box.style.display = 'block';
+      box.innerText = ''; // reset
+      idx = 0;
+      typeWriter();
+      // scroll into view gently
+      setTimeout(()=>box.scrollIntoView({behavior:'smooth', block:'center'}), 150);
+    }
+
+    function typeWriter(){
+      const box = document.getElementById('letterBox');
+      if(idx < loveText.length){
+        box.innerText += loveText.charAt(idx);
+        idx++;
+        // keep the scroll at bottom while typing
+        box.scrollTop = box.scrollHeight;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    /* falling hearts */
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '💖';
+      // random size variety
+      const size = Math.floor(Math.random()*12) + 14;
+      heart.style.fontSize = size + 'px';
+      heart.style.left = Math.random()*95 + 'vw';
+      heart.style.top = '-6vh';
+      heart.style.opacity = (Math.random()*0.4 + 0.7).toString();
+      heart.style.animationDuration = (Math.random()*3 + 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+
+    /* cursor heart trail */
+    document.addEventListener('mousemove', function(e){
+      const h = document.createElement('div');
+      h.className = 'cursor-heart';
+      h.style.left = (e.clientX - 8) + 'px';
+      h.style.top = (e.clientY - 8) + 'px';
+      h.innerText = '💗';
+      document.body.appendChild(h);
+      setTimeout(()=>{ if(h) h.remove(); }, 900);
+    });
+
+    /* secret easter egg: double click anywhere */
+    document.addEventListener('dblclick', function(){
+      const s = document.getElementById('secret');
+      s.style.display = 'flex';
+      // auto-hide after 4.5s
+      setTimeout(()=>s.style.display = 'none', 4500);
+    });
+
+    /* hide secret when clicked */
+    document.getElementById('secret').addEventListener('click', function(){
+      this.style.display = 'none';
+    });
+
+    /* accessibility: allow Enter or Space on button to open */
+    document.querySelector('button').addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); showLetter(); }
+    });
+
+  </script>
+</body>
+</html>
